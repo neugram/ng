@@ -28,6 +28,7 @@ var exprTests = []struct {
 	want interface{}
 }{
 	{"2+3*(x+y-2)", 23},
+	{`func() bool { str := "123"; return str[0] == '1' }()`, true},
 	{"func() int { return 7 }()", 7},
 	{
 		`func() int {
