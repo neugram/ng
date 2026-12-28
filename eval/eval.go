@@ -1563,6 +1563,10 @@ func (p *Program) evalExpr(e expr.Expr) []reflect.Value {
 			return []reflect.Value{reflect.New(t).Elem()}
 		}
 		if v := p.Cur.Lookup(e.Name); v != (reflect.Value{}) {
+			if obj := p.Types.Ident(e); obj != nil && obj.Kind == typecheck.ObjConst {
+				// A use of an untyped constant can have a more specific type than its declaration.
+				v = convert(v, p.reflector.ToRType(p.Types.Type(e)))
+			}
 			return []reflect.Value{v}
 		}
 		t := p.Types.Type(e)
