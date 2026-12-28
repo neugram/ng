@@ -1351,9 +1351,12 @@ func convert(v reflect.Value, t reflect.Type) reflect.Value {
 	case UntypedRune:
 		ret := reflect.New(t).Elem()
 		r := val.Rune
-		if t.Kind() == reflect.Interface {
+		switch t.Kind() {
+		case reflect.Interface:
 			ret.Set(reflect.ValueOf(r))
-		} else {
+		case reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64, reflect.Uintptr:
+			ret.SetUint(uint64(r))
+		default:
 			ret.SetInt(int64(r))
 		}
 		return ret
