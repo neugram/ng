@@ -1,0 +1,8 @@
+import "strings"
+
+const words = "one two"
+parts := strings.Fields(words)
+if len(parts) != 2 || parts[0] != "one" || parts[1] != "two" {
+	panic("unexpected fields")
+}
+print("OK")
